@@ -3,7 +3,7 @@ export const me = {
   name: 'Mouhcine Anter',
   email: 'mouhcineanter@gmail.com',
   github: 'https://github.com/mouhcine-anter',
-  linkedin: 'https://linkedin.com/in/mouhcine-anter',
+  linkedin: 'https://www.linkedin.com/in/mouhcine-anter-bb9b712b6/',
   place: 'Beni Mellal, Morocco',
 }
 
