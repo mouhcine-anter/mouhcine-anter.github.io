@@ -115,6 +115,16 @@ export default function Demo({ project, onClose, onWatch }: { project: Project; 
           <em>{project.tag}</em>
           <h3 id="demo-title">{project.name}</h3>
           <p>{project.about}</p>
+          <div className="demo_links">
+            {project.live && (
+              <a href={project.live} target="_blank" rel="noreferrer" className="is-live">
+                ● Live site ↗
+              </a>
+            )}
+            <a href={project.repo} target="_blank" rel="noreferrer">
+              GitHub repo ↗
+            </a>
+          </div>
           {project.name === 'DefendSOC' && (
             <button type="button" className="demo_watch" onClick={onWatch}>
               ▶ Watch the walkthrough

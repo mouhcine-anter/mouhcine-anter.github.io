@@ -287,6 +287,7 @@ export default function Cases({ onOpen, onWatch }: { onOpen: (i: number) => void
       <Heading n="05" cmd="$ ls work/" title="Selected Work" />
       {cases.map((c, n) => {
         const index = projects.findIndex((p) => p.name === c.name)
+        const project = projects[index]
         const delay = (i: number): CSSProperties => ({ transitionDelay: `${i * 90}ms` })
         return (
           <article key={c.name} className={`case${n % 2 ? ' is-flipped' : ''}`}>
@@ -317,14 +318,22 @@ export default function Cases({ onOpen, onWatch }: { onOpen: (i: number) => void
                 ))}
               </div>
               <div className="case_actions reveal" style={delay(7)}>
+                {project.live && (
+                  <a className="case_btn is-primary" href={project.live} target="_blank" rel="noreferrer">
+                    ● Live site ↗
+                  </a>
+                )}
                 {c.name === 'DefendSOC' && (
-                  <button type="button" className="case_btn is-primary" onClick={onWatch}>
+                  <button type="button" className="case_btn" onClick={onWatch}>
                     ▶ Watch the walkthrough
                   </button>
                 )}
-                <button type="button" className={`case_btn${c.name === 'DefendSOC' ? '' : ' is-primary'}`} onClick={() => onOpen(index)}>
+                <button type="button" className={`case_btn${project.live ? '' : ' is-primary'}`} onClick={() => onOpen(index)}>
                   Open the code demo →
                 </button>
+                <a className="case_btn" href={project.repo} target="_blank" rel="noreferrer">
+                  GitHub repo ↗
+                </a>
               </div>
             </div>
             <Stage art={c.art} caption={c.caption} />

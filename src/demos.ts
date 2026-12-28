@@ -123,16 +123,30 @@ if (pid == 0)
     run: ['$ make', '$ ./pipex infile "grep 42" "wc -l" outfile', '$ cat outfile', '3'],
     points: ['Processes with fork and execve', 'Pipes and redirections'],
   },
-  so_long: {
-    file: 'map.ber',
-    tree: ['so_long.h', 'game.c', 'map.c', 'map.ber', 'Makefile'],
-    code: `1111111111111
-10010000000C1
-1000011111001
-1P0011E000001
-1111111111111`,
-    run: ['$ make', '$ ./so_long map.ber', 'Moves: 1', 'Moves: 2', 'All items collected. Exit open.'],
-    points: ['Game loop and keyboard events', 'Reading and checking a map'],
+  'fract-ol': {
+    file: 'mandelbrot.c',
+    tree: ['fractol.h', 'main.c', 'mandelbrot.c', 'julia.c', 'Makefile'],
+    code: `int	mandelbrot(double cr, double ci)
+{
+	double	zr;
+	double	zi;
+	double	tmp;
+	int		i;
+
+	zr = 0;
+	zi = 0;
+	i = 0;
+	while (i < MAX_ITER && zr * zr + zi * zi <= 4)
+	{
+		tmp = zr * zr - zi * zi + cr;
+		zi = 2 * zr * zi + ci;
+		zr = tmp;
+		i++;
+	}
+	return (i);
+}`,
+    run: ['$ make', '$ ./fractol mandelbrot', 'window 800x800 open', 'zoom x4 · iterations 120'],
+    points: ['Complex numbers and iteration', 'Pixels, colors and mouse events'],
   },
   Philosophers: {
     file: 'routine.c',
